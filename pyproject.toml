@@ -1,22 +1,38 @@
 [project]
 name = "btc-cycle-timer"
 version = "0.1.1"
-description = "BTC 4-Year Cycle Timer"
+description = "BTC 4-Year Cycle Timer - Educational tool for Bitcoin market cycle analysis"
 authors = [
-    { name = "Ігор Кушнерук", email = "kushneruk.igor@gmail.com" }
+    { name = "Igor Kushneruk", email = "kushneruk.igor@gmail.com" }
 ]
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
-dependencies = [
-    "streamlit",
-    "plotly",
-    "pandas",
-    "rich",
-    "requests",
-    "python-dotenv",
-    "python-dateutil"
+keywords = ["bitcoin", "cryptocurrency", "cycle", "analysis", "timer", "trading"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
 ]
+dependencies = [
+    "streamlit>=1.28.0",
+    "plotly>=5.15.0",
+    "pandas>=2.0.0",
+    "rich>=13.0.0",
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+    "python-dateutil>=2.8.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/igor-bro/btc-cycle-timer"
+Repository = "https://github.com/igor-bro/btc-cycle-timer"
+Issues = "https://github.com/igor-bro/btc-cycle-timer/issues"
 
 [project.scripts]
 btc-cycle = "btc_cycle_timer.__main__:main"
