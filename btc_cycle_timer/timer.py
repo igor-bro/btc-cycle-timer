@@ -15,10 +15,10 @@ def get_timer_dates():
 
 def get_forecast_dates():
     """
-    Повертає прогнозовані дати подій циклу:
-    - пік (peak)
-    - дно (bottom)
-    - халвінг (halving)
+    Return forecasted cycle event dates:
+    - peak
+    - bottom
+    - halving
     """
     from .config import LAST_HALVING, NEXT_HALVING, FORECAST_PEAK_DATE, FORECAST_BOTTOM_DATE
     
@@ -46,5 +46,5 @@ def get_all_timers() -> dict:
         "bottom": days_until(CYCLE_BOTTOM),
     }
 
-# Експорт функцій
+# Export functions
 __all__ = ['get_all_timers', 'get_timer_dates', 'get_forecast_dates', 'days_until']

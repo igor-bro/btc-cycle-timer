@@ -166,12 +166,12 @@ def plot_cycle_phases(lang="en", show_projection=False):
         if mid_price:
             fig.add_annotation(
                 x=mid_date,
-                y=mid_price * 0.85,  # Переміщуємо нижче
+                y=mid_price * 0.85,  # Place annotation slightly below the price
                 text=f"⏳ {days_text} → ",
                 showarrow=True,
                 arrowhead=1,
                 ax=0,
-                ay=-30,  # Стрілка вниз
+                ay=-30,  # Arrow pointing down
                 font=dict(color="orange", size=10),
                 bgcolor="black",
                 opacity=0.8
@@ -255,5 +255,5 @@ def plot_pattern_projection(fig, df, lang="en"):
         # Silent error handling for production
         pass
 
-# Експорт функцій
+# Export functions
 __all__ = ['plot_cycle_phases', 'plot_pattern_projection', 'load_price_data', 'get_price_on']

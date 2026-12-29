@@ -11,7 +11,7 @@ os.makedirs(DATA_DIR, exist_ok=True)
 
 def get_btc_price():
     """
-    Повертає актуальну ціну BTC (Binance API), або останню з CSV.
+    Return the current BTC price from the Binance API, or the latest CSV close.
     """
     try:
         params = {
@@ -30,8 +30,8 @@ def get_btc_price():
         print(f"⚠️ Помилка обробки даних API: {e}")
     except Exception as e:
         print(f"⚠️ Неочікувана помилка: {e}")
-    
-            # If API is unavailable — take the last price from CSV
+
+    # If API is unavailable — take the last price from CSV
     try:
         files = [f for f in os.listdir(DATA_DIR) if f.startswith("btc_price_") and f.endswith(".csv")]
         dfs = []
@@ -45,7 +45,7 @@ def get_btc_price():
             return float(all_df["price"].iloc[-1])
     except Exception as e:
         print(f"⚠️ Помилка завантаження CSV даних: {e}")
-    
+
     return None
 
 def fetch_btc_data(start_year: int, end_year: int):
@@ -89,7 +89,7 @@ def fetch_btc_data(start_year: int, end_year: int):
             print(f"❌ Error loading {year}: {e}")
 
 
-# Експорт функцій
+# Export functions
 __all__ = ['get_btc_price', 'fetch_btc_data']
 
 if __name__ == "__main__":

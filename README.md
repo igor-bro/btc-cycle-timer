@@ -1,163 +1,106 @@
-# ₿ BTC Cycle Timer — Bitcoin Market Cycle Analysis
+# BTC Cycle Timer
 
-![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
-![Plotly](https://img.shields.io/badge/-Plotly-3F4F75?logo=plotly&logoColor=white)
-![Cryptocurrency](https://img.shields.io/badge/-Cryptocurrency-F7931A?logo=bitcoin&logoColor=white)
-![Data Analysis](https://img.shields.io/badge/-Data_Analysis-FF6B6B?logo=chart&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-3F4F75?logo=plotly&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-## 📖 Description
+Educational Python package (**v0.1.1**) for exploring Bitcoin’s approximate 4-year market cycle: countdown timers, cycle progress and ROI figures from a shared config, Plotly charts, and optional Telegram summaries.
 
-**BTC Cycle Timer** is a sophisticated educational tool that visualizes the temporal structure of the Bitcoin market based on 4-year cycles and halvings. This project demonstrates advanced data science skills, financial modeling, and deep understanding of cryptocurrency market dynamics.
+This is an educational visualization tool, not financial advice and not a price-prediction system.
 
-**Key Highlights:**
+## What it does
 
-- 📈 Advanced Bitcoin price cycle analysis and prediction
-- 🔄 Machine learning algorithms for trend prediction
-- 📊 Interactive data visualization with multiple chart types
-- ⏰ Precise cycle timing calculations and market phase identification
-- 📱 Real-time market data integration from multiple sources
-- 🎯 Historical pattern recognition and statistical analysis
-- 🌐 Web interface (Streamlit) and CLI with live updates
-- 🤖 Telegram bot integration for notifications
-- 🌍 Multilingual support (Ukrainian, English, French)
+- **Halving and cycle countdowns** — days until the next halving, a configured cycle peak, and a configured cycle bottom (`btc_cycle_timer/config.py`)
+- **Cycle progress and ROI** — progress from the last cycle bottom toward the configured peak, plus ROI figures derived from config prices and the live (or CSV-fallback) BTC price
+- **Streamlit web app** — timers, progress bar, Plotly cycle-phase chart, optional historical pattern projection, multilingual UI (`ua` / `en` / `fr`)
+- **Rich CLI** — table of timers, progress bar, and stats; optional prompt to send a Telegram summary
+- **Live price** — current BTC close from the Binance klines API, with fallback to bundled yearly CSVs under `btc_cycle_timer/data/`
+- **Plotly charts** — cycle phases (Accumulation, Parabolic, Distribution, Capitulation) overlaid on price history; optional projection of a previous-cycle price pattern onto the current cycle
+- **Optional Telegram** — send a localized summary when `TELEGRAM_TOKEN` and `TELEGRAM_CHAT_ID` are set
+- **Tests** — `pytest` suite under `tests/`
 
-## 🚀 Technologies
+### Configurable dates
 
-### Core Python Stack
+Cycle peak, bottom, and related forecast values live in `btc_cycle_timer/config.py` (for example `CYCLE_PEAK`, `CYCLE_BOTTOM`, `NEXT_HALVING`, `FORECAST_PEAK_DATE`). Defaults currently include a peak around October 2025 and a bottom around October 2026. Update those constants to match the cycle window you want to study; the app and CLI read them at runtime. Past dates yield a countdown of zero days remaining in the UI (the underlying day delta can still be negative).
 
-- **Python 3.10+** - Core programming language with modern features
-- **Pandas** - Advanced data manipulation and analysis
-- **NumPy** - Numerical computing and mathematical operations
-- **Plotly** - Interactive web-based visualizations
-- **Streamlit** - Modern web application framework
+## Stack
 
-### Data Science & Visualization
+| Dependency | Role |
+| --- | --- |
+| Python 3.10+ | Runtime |
+| Streamlit | Web UI (`btc_cycle_timer/app.py`) |
+| Plotly | Interactive charts |
+| Pandas | CSV / price series handling |
+| Rich | CLI formatting |
+| Requests | Binance and Telegram HTTP calls |
+| python-dotenv | Load `.env` for Telegram and app settings |
+| python-dateutil | Date utilities |
+| pytest | Tests |
 
-- **Rich** - Rich text and beautiful formatting for CLI
-- **Requests** - HTTP library for API data fetching
-- **Python-dateutil** - Date and time utilities
-- **Chart.js** - Financial charts and graphs (web interface)
+## Requirements
 
-### API & Data Sources
+See `requirements.txt` / `pyproject.toml`. There is no machine-learning stack, and no CoinGecko, Alpha Vantage, Yahoo Finance, WebSocket, Chart.js, or NumPy usage in this codebase.
 
-- **CoinGecko API** - Cryptocurrency market data
-- **Alpha Vantage** - Financial market data
-- **Yahoo Finance** - Historical price data
-- **WebSocket** - Real-time data streaming
-
-### Development & Deployment
-
-- **Streamlit** - Web interface and deployment
-- **Telegram Bot API** - Notification system
-- **Hugging Face Spaces** - Cloud deployment platform
-- **Python-dotenv** - Environment variable management
-
----
-
-## 🔧 Key Features
-
-- ⏳ Timers to:
-  - Next halving (approximately April 2028)
-  - Forecasted cycle peak (~October 2025)
-  - Forecasted cycle bottom (~end of 2026)
-- 📉 BTC average cycle chart with phases (Accumulation, Parabolic, Distribution, Capitulation)
-- 📈 Profitability calculator based on past cycles
-- 📊 Progress bar for current cycle completion
-- 🌐 Web interface (Streamlit) and CLI with live updates (`rich.live`)
-- 🔄 Multilingual support: `ua`, `en`, `fr`
-- 🤖 Telegram bot (optional)
-- 🛠️ .env support (secrets) and Hugging Face Spaces
-- 📊 **Pattern projection** - historical pattern visualization based on previous cycles
-
----
-
-## 🚀 Local Setup
+## Local setup
 
 ```bash
-git clone https://github.com/your-username/btc-cycle-timer.git
+git clone https://github.com/igor-bro/btc-cycle-timer.git
 cd btc-cycle-timer
 pip install -r requirements.txt
 ```
 
-**CLI Launch:**
+**CLI:**
 
 ```bash
-python btc_cycle_timer/main.py --lang=ua
+python btc_cycle_timer/main.py --lang=en
 ```
 
-Or, if installed as a package:
+Or, after installing the package:
 
 ```bash
-btc-cycle --lang=ua
+pip install -e .
+btc-cycle --lang=en
 ```
 
-**Web Version Launch:**
+**Streamlit app:**
 
 ```bash
 streamlit run btc_cycle_timer/app.py
 ```
 
----
+Language codes: `ua`, `en`, `fr`.
 
-## 🌍 Deployment on Hugging Face Spaces
+## Environment variables
 
-1. Fork this repository
-2. Create a new Space → choose `Streamlit` template
-3. Connect GitHub repository
-4. Add in Settings → Secrets:
-
-   - `TELEGRAM_TOKEN`
-   - `TELEGRAM_CHAT_ID`
-
-5. Automatic update after push to `main`
-
----
-
-## 🧪 Environment Variables (`.env`)
+Copy `.env.example` to `.env` if you want Telegram or local defaults:
 
 ```env
-TELEGRAM_TOKEN=...
-TELEGRAM_CHAT_ID=...
-APP_LANGUAGE=ua
+TELEGRAM_TOKEN=
+TELEGRAM_CHAT_ID=
+APP_LANGUAGE=en
 DEBUG=false
 ```
 
----
+Telegram sending is optional; leave the tokens empty if unused.
 
-## 📄 License
+## Tests
 
-MIT License
+```bash
+pytest
+# or
+python run_tests.py
+```
 
----
+## Documentation
 
-## 📬 Author
+- [API.md](API.md) — package function reference
+- [tests/report.md](tests/report.md) — pytest markdown report (generated when using the configured report flags)
 
-Igor Kushneruk · [BTC Cycle Timer on GitHub](https://github.com/igor-bro/btc-cycle-timer)
+## License
 
----
+MIT License — see [LICENSE](LICENSE). Copyright (c) 2026 Igor Kushneruk.
 
-## 🔄 Version History
+## Author
 
-### v0.1.1 (Current)
-
-- ✅ **Pattern projection** - shows historical price patterns projected onto current cycle
-- ✅ **Extended view** - displays 180 days from current date with full cycle visualization
-- ✅ **Improved error handling** - silent error handling for production
-- ✅ **Code cleanup** - removed debug outputs and Ukrainian comments
-- ✅ **English comments** - all code comments now in English
-- ✅ **Optimized performance** - reduced data loading operations
-
-### v0.1.0
-
-- Initial release with basic cycle timer functionality
-- CLI and web interface
-- Multilingual support
-- Telegram bot integration
-
----
-
-## 📚 Additional Documentation
-
-- [API Documentation](API.md) - Complete API reference
-- [Test Report](tests/report.md) - Detailed testing results
+Igor Kushneruk · [btc-cycle-timer on GitHub](https://github.com/igor-bro/btc-cycle-timer)
