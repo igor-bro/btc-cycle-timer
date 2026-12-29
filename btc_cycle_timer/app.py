@@ -243,7 +243,8 @@ timer_tooltips = {
     "bottom": localize("timer.bottom", lang) + ": " + localize("unit.days", lang) + ". " + localize("timer.bottom.tooltip", lang, default="Forecasted days until the next cycle bottom based on historical data.")
 }
 for i, key in enumerate(["halving", "peak", "bottom"]):
-    days = int(timers[key])
+    # Past configured dates: show 0 days remaining instead of a negative countdown
+    days = max(int(timers[key]), 0)
     date_key = f"timer.{key}_date"
     label = localize(f"timer.{key}", lang)
     date_val = localize(date_key, lang)
@@ -266,6 +267,16 @@ progress_bar_html = f"""
 """
 st.markdown(progress_bar_html, unsafe_allow_html=True)
 
+# --- Pattern projection toggle (defined before chart so the flag exists) ---
+st.markdown("<div class='block-spacer'></div>", unsafe_allow_html=True)
+col1, col2, col3 = st.columns([1, 2, 1])
+with col2:
+    show_pattern_projection = st.checkbox(
+        localize("chart.show_pattern_projection", lang),
+        value=True,
+        help=localize("chart.show_pattern_projection.tooltip", lang, default="Enable to show the projected pattern based on historical cycles.")
+    )
+
 # --- Chart of cycle phases ---
 st.markdown("""
     <style>
@@ -284,16 +295,6 @@ fig = plot_cycle_phases(lang=lang, show_projection=show_pattern_projection)
 
 st.plotly_chart(fig, use_container_width=True)
 st.markdown('</div>', unsafe_allow_html=True)
-
-# --- Pattern projection checkbox (centered below chart) ---
-st.markdown("<div class='block-spacer'></div>", unsafe_allow_html=True)
-col1, col2, col3 = st.columns([1, 2, 1])
-with col2:
-    show_pattern_projection = st.checkbox(
-        localize("chart.show_pattern_projection", lang),
-        value=True,
-        help=localize("chart.show_pattern_projection.tooltip", lang, default="Enable to show the projected pattern based on historical cycles.")
-    )
 
 
 # --- Cycle stats ---

@@ -7,12 +7,12 @@ from .config import (
     FORECAST_PEAK_PRICE, FORECAST_BOTTOM_PRICE
 )
 
-# Експорт функцій
+# Export functions
 __all__ = ['get_current_btc_price', 'calculate_cycle_stats']
 
 
 def get_current_btc_price() -> float:
-    """Аліас для get_btc_price з модуля price"""
+    """Alias for get_btc_price from the price module."""
     return get_btc_price() 
 
 def calculate_cycle_stats():

@@ -6,7 +6,7 @@ from btc_cycle_timer.utils import localize
 load_dotenv()
 
 def escape_md(text: str) -> str:
-    """Екранує спецсимволи для Markdown v2"""
+    """Escape special characters for Telegram MarkdownV2."""
     escape_chars = r"\_*[]()~`>#+-=|{}.!"
     return ''.join(f"\\{c}" if c in escape_chars else c for c in str(text))
 
@@ -24,11 +24,11 @@ def send_telegram_message(timers: dict, price: float, stats: dict, progress: flo
     progress_title = escape_md(localize("progress.title", lang))
     unit_days = escape_md(localize("unit.days", lang))
 
-    # Timers with emoji
+    # Timers with emoji (clamp past dates to 0 days remaining)
     timer_text = (
-        f"🟦 *{halving}*: `{timers['halving']}` {unit_days}\n"
-        f"🟩 *{peak}*: `{timers['peak']}` {unit_days}\n"
-        f"🟥 *{bottom}*: `{timers['bottom']}` {unit_days}"
+        f"🟦 *{halving}*: `{max(int(timers['halving']), 0)}` {unit_days}\n"
+        f"🟩 *{peak}*: `{max(int(timers['peak']), 0)}` {unit_days}\n"
+        f"🟥 *{bottom}*: `{max(int(timers['bottom']), 0)}` {unit_days}"
     )
 
     # Statistics (ROI, days, prices)
@@ -65,5 +65,5 @@ def send_telegram_message(timers: dict, price: float, stats: dict, progress: flo
     if not response.ok:
         raise Exception(f"Telegram error: {response.text}")
 
-# Експорт функцій
+# Export functions
 __all__ = ['send_telegram_message', 'escape_md']

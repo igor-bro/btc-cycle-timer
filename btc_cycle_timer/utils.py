@@ -37,7 +37,9 @@ def render_cli(timers: dict, price: float, lang: str):
     for key, val in timers.items():
         label = localize(f"timer.{key}", lang)
         date_str = dates.get(key, "")
-        table.add_row(label, f"{val} {localize('unit.days', lang)} ({date_str})")
+        # Past configured dates: show 0 days remaining instead of a negative countdown
+        days_left = max(int(val), 0)
+        table.add_row(label, f"{days_left} {localize('unit.days', lang)} ({date_str})")
 
     console.print(table)
 
@@ -60,5 +62,5 @@ def render_cli(timers: dict, price: float, lang: str):
             formatted = str(round(value, 2))
         console.print(f"▪️ {label}: [cyan]{formatted}[/cyan]")
 
-# Експорт функцій
+# Export functions
 __all__ = ['localize', 'render_cli']
